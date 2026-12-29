@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Expo/React Native generated files
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Native build folders
+/mobile/android/
+/mobile/ios/
+
+# Backend runtime and temporary files
+backend/uploads/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Build and coverage output
+coverage/
+build/
