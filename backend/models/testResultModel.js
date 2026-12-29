@@ -10,7 +10,6 @@ const testResultSchema = new mongoose.Schema(
     teacher: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true,
     },
     testTitle: {
       type: String,
@@ -31,6 +30,16 @@ const testResultSchema = new mongoose.Schema(
       type: String,
       enum: ["passed", "failed", "pending"],
       default: "pending",
+    },
+    pdfKey: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    pdfFileName: {
+      type: String,
+      required: true,
+      trim: true,
     },
   },
   { timestamps: true }

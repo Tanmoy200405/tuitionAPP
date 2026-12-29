@@ -17,6 +17,12 @@ const userSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    subjects: [
+      {
+        type: String,
+        trim: true,
+      },
+    ],
     role: {
       type: String,
       enum: ["teacher", "student"],

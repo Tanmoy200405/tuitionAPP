@@ -2,11 +2,6 @@ import mongoose from "mongoose";
 
 const notesSchema = new mongoose.Schema(
   {
-    teacher: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
     classId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Class",
@@ -18,6 +13,15 @@ const notesSchema = new mongoose.Schema(
       trim: true,
     },
     content: {
+      type: String,
+      trim: true,
+    },
+    pdfKey: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    pdfFileName: {
       type: String,
       required: true,
       trim: true,
