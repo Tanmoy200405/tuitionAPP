@@ -86,9 +86,7 @@ const getNotes = async (req, res) => {
             });
         }
 
-        const noteFilter = {
-            classId: requestedClassId || student.class,
-        };
+        const noteFilter = {};
 
         if (requestedSubject) {
             noteFilter.subject = requestedSubject;
@@ -98,7 +96,10 @@ const getNotes = async (req, res) => {
             return res.status(200).json({ notes: [] });
         }
 
-        const classNotes = await Notes.find(noteFilter).sort({ createdAt: -1 });
+        const matchingNotes = await Notes.find(noteFilter).sort({ createdAt: -1 });
+        const classNotes = matchingNotes.filter(
+            (note) => String(note.classId) === String(requestedClassId || student.class)
+        );
 
         const files = await Promise.all(
             classNotes.map(async (note) => {

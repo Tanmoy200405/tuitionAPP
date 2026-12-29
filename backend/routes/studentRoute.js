@@ -1,12 +1,10 @@
 import express from "express";
-import protect from "../middleware/authMiddleware";
-
+import protect from "../middleware/authMiddleware.js";
+import { getResult, getNotes } from "../controllers/studentController.js";
 
 const studentRouter = express.Router();
 
-studentRouter.get("/result/:id",protect,getResult);
-studentRouter.get("/notes",protect,getNotes);
-
-
+studentRouter.get("/result", protect, getResult);
+studentRouter.get("/notes", protect, getNotes);
 
 export default studentRouter;
